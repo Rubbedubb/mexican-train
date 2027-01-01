@@ -1,0 +1,32 @@
+{
+  "name": "mexican-train-family-edition",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "npm run build -- --mode pages",
+    "preview": "vite preview",
+    "preview:pages": "vite preview --mode pages",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:pages": "node tests/pages.mjs",
+    "pdf": "node scripts/pdf.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/fraunces": "^5.0.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "playwright": "^1.65.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

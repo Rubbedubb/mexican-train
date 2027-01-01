@@ -1,0 +1,58 @@
+@page {
+  size: A4 portrait;
+  margin: 17mm 18mm 18mm;
+  @bottom-left { content: "Mexican Train  /  Family Edition"; font: 9pt Inter,sans-serif; color: #485e55 }
+  @bottom-right { content: counter(page); font: 10pt Inter,sans-serif; color: #193d34 }
+}
+@page :first {
+  @bottom-left { content: none }
+  @bottom-right { content: none }
+}
+@media print {
+  html:root,html:root[data-theme] {
+    color-scheme: light;
+    --title: #143e33;
+    --text: #192620;
+    --line: #cdd7cf;
+    --muted: #3b4e47;
+    --accent: #195747;
+    --wash: #eff4f0;
+    --copper: #974d26;
+    background: white;
+    color: var(--text);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #storage-alert,.screen:has(+.print-book),header,footer,.skip { display: none!important }
+  .print-book { display: block; font-size: 11pt; line-height: 1.4 }
+  .print-book section+section { break-before: page }
+  .print-book .prose { line-height: 1.4 }
+  .print-book h1 { font-size: 28pt; margin-bottom: 5mm }
+  .print-book h2 { font-size: 19pt; margin-bottom: 3mm }
+  .print-book .prose+.prose { margin-top: 6mm; padding-top: 6mm }
+  .print-book .prose p,.print-book .prose ul { margin-bottom: 1.7mm; break-inside: avoid }
+  .print-book :is(h1,h2) { break-after: avoid }
+  .print-book section:nth-child(3) { font-size: 10.5pt }
+  .print-book section:nth-child(4) { font-size: 10pt }
+  .print-book section:nth-child(4) .prose p { margin-bottom: 1.15mm }
+  .print-book section:last-child { font-size: 10.5pt }
+  .print-book .engines { grid-template-columns: repeat(5,1fr); font-size: 10pt; gap: 1mm; margin-bottom: 3mm }
+  .print-book .prose table { margin: 3mm auto; font-size: 10.5pt; width: 100%; break-inside: avoid; --tile: 13mm }
+  .print-book table :is(th,td) { padding: 1.5mm 4mm }
+  .print-book .prose figure { display: flex; padding: 2mm 4mm; margin: 3mm 0; gap: 5mm; align-items: center; break-inside: avoid; --tile: 15mm }
+  .print-book figcaption { margin-top: 0; text-align: left; font-size: 9.5pt }
+  .print-book .cover { text-align: center; padding-top: 6mm }
+  .print-book .cover h1 { font-size: 44pt; margin: 1mm 0 2mm }
+  .print-book .cover img { width: 100%; margin: 9mm auto; border-radius: 2mm }
+  .print-book .cover h2 { text-align: left; margin-bottom: 4mm }
+  .print-book .cover>div:not(.eyebrow) { display: flex; gap: 3mm; align-items: baseline; margin: 3mm 0 }
+  .cover b { width: 7mm; text-align: right; color: var(--copper) }
+  .cover span { flex: 1; border-bottom: 1px dotted #9daea5 }
+  .print-book section:last-child h2 { font-size: 15pt; margin: 4.5mm 0 2mm }
+  .print-book section:last-child>div { break-inside: avoid }
+  .print-book p { text-wrap: wrap }
+  .print-book section:nth-child(4) .prose+.prose { padding-top: 3mm; margin-top: 3mm }
+  .print-book section:nth-child(4) .prose figure { padding: 1.5mm 3mm; margin: 2mm 0; --tile: 13mm }
+  .print-book section:nth-child(4) .prose h2 { margin-bottom: 2mm }
+  .print-book section:nth-child(4) .prose { line-height: 1.26 }
+}
